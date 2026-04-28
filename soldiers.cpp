@@ -49,22 +49,22 @@ vector<int> kWeakestRows(vector<vector<int>> &mat, int k)
         auto vec = mat[i];
         int cnt =0;
         for(auto it: vec){
-            cnt++;
+            
             if(it == 0){
                 break;
             }
+            cnt++;
         }
         mp[i] = cnt;
     }
-    sort(ind.begin(), ind.end(), [](int a, int b, map<int,int>&mp){
+    mprint(mp);
+    sort(ind.begin(), ind.end(), [&](int a, int b){
         if(mp[a] == mp[b]){
             return a<b;
         }
-        return mp[a] > mp[b];
+        return mp[a] < mp[b];
     });
     vprint(ind);
-
-    mprint(mp);
 }
 
 int main()
